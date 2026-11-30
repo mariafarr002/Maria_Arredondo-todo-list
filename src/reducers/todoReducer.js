@@ -41,6 +41,7 @@ export function todoReducer(state, action) {
   switch (action.type) {
     // We'll add cases here
 
+    //FETCH TODOS
     case TODO_ACTIONS.FETCH_START:
       return {
         ...state,
@@ -65,6 +66,7 @@ export function todoReducer(state, action) {
         error: action.payload,
       }
 
+    //ADD TODOS
     case TODO_ACTIONS.ADD_TODO_START:
       return {
         ...state,
@@ -89,6 +91,7 @@ export function todoReducer(state, action) {
         error: action.payload,
       }
 
+    //COMPLETE TODOS
     case TODO_ACTIONS.COMPLETE_TODO_START:
       return {
         ...state,
@@ -111,10 +114,13 @@ export function todoReducer(state, action) {
         error: action.payload,
       }
 
+    //UPDATE TODOS
     case TODO_ACTIONS.UPDATE_TODO_START:
       return {
         ...state,
-        todoList: state.todoList.map ((todo) => (todo.id === action.payload.id ? action.payload : todo)),
+        todoList: state.todoList.map((todo) =>
+          todo.id === action.payload.id ? action.payload : todo,
+        ),
       }
 
     case TODO_ACTIONS.UPDATE_TODO_SUCCESS:
@@ -125,37 +131,40 @@ export function todoReducer(state, action) {
 
     case TODO_ACTIONS.UPDATE_TODO_ERROR:
       return {
-        ...state, 
-        todoList: state.todoList.map ((todo) => todo.id === action.originalTodo.id ? action.originalTodo : todo),
+        ...state,
+        todoList: state.todoList.map((todo) =>
+          todo.id === action.originalTodo.id ? action.originalTodo : todo,
+        ),
         error: action.payload,
       }
 
-      case TODO_ACTIONS.SET_SORT:
-        return {
-            ...state, 
-            sortBy: action.payload.sortBy,
-            sortDirection: action.payload.sortDirection,
-        }
+    // UI
+    case TODO_ACTIONS.SET_SORT:
+      return {
+        ...state,
+        sortBy: action.payload.sortBy,
+        sortDirection: action.payload.sortDirection,
+      }
 
-        case TODO_ACTIONS.SET_FILTER:
-        return {
-            ...state, 
-            filterTerm: action.payload,
-        }
+    case TODO_ACTIONS.SET_FILTER:
+      return {
+        ...state,
+        filterTerm: action.payload,
+      }
 
-        case TODO_ACTIONS.CLEAR_ERROR:
-        return {
-            ...state,
-            error: "",
-        }
+    case TODO_ACTIONS.CLEAR_ERROR:
+      return {
+        ...state,
+        error: "",
+        filterError: "",
+      }
 
-        case TODO_ACTIONS.RESET_FILTERS:
-            return {
-                filterError: "",
-                filterTerm: "",
-                sortBy: "createdAt",
-                sortDirection: "desc",
-            }
+    case TODO_ACTIONS.RESET_FILTERS:
+      return {
+        filterTerm: "",
+        sortBy: "createdAt",
+        sortDirection: "desc",
+      }
     default:
       throw new Error(`Unknown action type: ${action.type}`)
   }
