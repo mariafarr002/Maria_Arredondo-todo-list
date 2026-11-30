@@ -163,10 +163,11 @@ export function todoReducer(state, action) {
 
     case TODO_ACTIONS.RESET_FILTERS:
       return {
+        ...state,
         filterTerm: "",
         sortBy: "createdAt",
         sortDirection: "desc",
-        filterError: "0",
+        filterError: "",
       }
     default:
       throw new Error(`Unknown action type: ${action.type}`)
