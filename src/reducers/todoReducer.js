@@ -38,6 +38,8 @@ export const initialTodoState = {
 }
 
 export function todoReducer(state, action) {
+    console.log('Dispatched action:', action.type, action.payload); // Remove this before committing
+
   switch (action.type) {
     // We'll add cases here
 
@@ -77,7 +79,7 @@ export function todoReducer(state, action) {
       return {
         ...state,
         todoList: state.todoList.map((todo) =>
-          todo.id === action.id ? action.payload : todo,
+          todo.id === action.id ? action.payload : todo
         ),
         dataVersion: state.dataVersion + 1,
       }
@@ -95,8 +97,8 @@ export function todoReducer(state, action) {
     case TODO_ACTIONS.COMPLETE_TODO_START:
       return {
         ...state,
-        todoList: state.payload.map((todo) =>
-          todo.id === action.id ? { ...todo, isCompleted: true } : todo,
+        todoList: state.todoList.map((todo) =>
+          todo.id === action.payload ? { ...todo, isCompleted: true } : todo
         ),
       }
     case TODO_ACTIONS.COMPLETE_TODO_SUCCESS:
@@ -164,6 +166,7 @@ export function todoReducer(state, action) {
         filterTerm: "",
         sortBy: "createdAt",
         sortDirection: "desc",
+        filterError: "0",
       }
     default:
       throw new Error(`Unknown action type: ${action.type}`)

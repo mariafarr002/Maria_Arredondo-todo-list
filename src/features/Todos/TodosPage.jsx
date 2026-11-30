@@ -105,13 +105,7 @@ function TodosPage({ token }) {
           isFilterError: true,
       })
 
-       
-        
-      } finally {
-         dispatch ({
-        type: TODO_ACTIONS.FETCH_SUCCESS,
-      })
-      }
+      } 
     }
     if (token) {
       fetchTodos()
@@ -141,7 +135,7 @@ function TodosPage({ token }) {
      dispatch ({
       type: TODO_ACTIONS.ADD_TODO_SUCCESS, 
       payload: savedTodo,
-      tempID: newTodo.id,
+      id: newTodo.id,
      })
 
       invalidateCache()
@@ -150,7 +144,7 @@ function TodosPage({ token }) {
       dispatch ({
         type: TODO_ACTIONS.ADD_TODO_ERROR, 
         payload: error.message,
-        tempID: newTodo.id,
+        id: newTodo.id,
       })
     }
   }
