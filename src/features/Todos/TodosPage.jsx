@@ -9,57 +9,44 @@ import {
   todoReducer,
   initialTodoState,
   TODO_ACTIONS,
-} from '../../reducers/todoReducer'
+} from "../../reducers/todoReducer"
 
-function TodosPage({ token }) {
-  const [state, dispatch] = useReducer(
-    todoReducer, initialTodoState,
-  )
+import { useAuth } from "../../contexts/AuthContext.jsx"
+
+function TodosPage() {
+  const { token } = useAuth()
+
+  const [state, dispatch] = useReducer(todoReducer, initialTodoState)
 
   const {
-    todoList, 
+    todoList,
     error,
     filterError,
-    isTodoListLoading, 
-    sortBy, 
-    sortDirection, 
-    filterTerm, 
-    dataVersion, 
-  } = state;
+    isTodoListLoading,
+    sortBy,
+    sortDirection,
+    filterTerm,
+    dataVersion,
+  } = state
 
-  // const [todoList, setTodoList] = useState([]) ////
-  // const [error, setError] = useState("") ////
-  // const [isTodoListLoading, setIsTodoListLoading] = useState(false) ////
-
-  // const [sortBy, setSortBy] = useState("createdAt") ////
-  // const [sortDirection, setSortDirection] = useState("desc") ////
-
-  // const [filterTerm, setFilterTerm] = useState("") ////
   const debouncedFilterTerm = useDebounce(filterTerm, 300)
 
-  const handleFilterChange = 
-    (newTerm) => {
-      dispatch({
-        type: TODO_ACTIONS.SET_FILTER,
-        payload: newTerm,
-      })
-    }
+  const handleFilterChange = (newTerm) => {
+    dispatch({
+      type: TODO_ACTIONS.SET_FILTER,
+      payload: newTerm,
+    })
+  }
 
-
-  // const [dataVersion, setDataVersion] = useState(0) ////
-
-  const invalidateCache = 
-    useCallback(() => {
-      dispatch({
+  const invalidateCache = useCallback(() => {
+    dispatch({
       type: TODO_ACTIONS.COMPLETE_TODO_SUCCESS,
     })
   }, [])
 
-  // const [filterError, setFilterError] = useState("") ////
-
   useEffect(() => {
     async function fetchTodos() {
-      dispatch ({
+      dispatch({
         type: TODO_ACTIONS.FETCH_START,
       })
 
@@ -88,24 +75,20 @@ function TodosPage({ token }) {
         }
         const data = await resp.json()
 
-        dispatch ({
+        dispatch({
           type: TODO_ACTIONS.FETCH_SUCCESS,
           payload: data.tasks,
         })
-        
       } catch (error) {
-        
-
-           dispatch ({
-        type: TODO_ACTIONS.FETCH_ERROR,
-        debouncedFilterTerm: debouncedFilterTerm,
-        sortBy: sortBy,
-        sortDirection: sortDirection,
-        payload: `Error filtering/sorting todos: ${error.message}`,
+        dispatch({
+          type: TODO_ACTIONS.FETCH_ERROR,
+          debouncedFilterTerm: debouncedFilterTerm,
+          sortBy: sortBy,
+          sortDirection: sortDirection,
+          payload: `Error filtering/sorting todos: ${error.message}`,
           isFilterError: true,
-      })
-
-      } 
+        })
+      }
     }
     if (token) {
       fetchTodos()
@@ -115,8 +98,8 @@ function TodosPage({ token }) {
   async function addTodo(title) {
     const newTodo = { id: Date.now(), title, isCompleted: false }
 
-    dispatch ({
-      type:   TODO_ACTIONS.ADD_TODO_START,
+    dispatch({
+      type: TODO_ACTIONS.ADD_TODO_START,
       payload: newTodo,
     })
 
@@ -132,17 +115,16 @@ function TodosPage({ token }) {
       }
       const savedTodo = await response.json()
 
-     dispatch ({
-      type: TODO_ACTIONS.ADD_TODO_SUCCESS, 
-      payload: savedTodo,
-      id: newTodo.id,
-     })
+      dispatch({
+        type: TODO_ACTIONS.ADD_TODO_SUCCESS,
+        payload: savedTodo,
+        id: newTodo.id,
+      })
 
       invalidateCache()
     } catch (error) {
-    
-      dispatch ({
-        type: TODO_ACTIONS.ADD_TODO_ERROR, 
+      dispatch({
+        type: TODO_ACTIONS.ADD_TODO_ERROR,
         payload: error.message,
         id: newTodo.id,
       })
@@ -152,7 +134,7 @@ function TodosPage({ token }) {
   async function completeTodo(id) {
     const originalTodo = todoList.find((todo) => todo.id === id)
 
-    dispatch ({
+    dispatch({
       type: TODO_ACTIONS.COMPLETE_TODO_START,
       payload: id,
     })
@@ -170,10 +152,10 @@ function TodosPage({ token }) {
 
       invalidateCache()
     } catch (error) {
-      dispatch ({
-        type:  TODO_ACTIONS.COMPLETE_TODO_ERROR,
+      dispatch({
+        type: TODO_ACTIONS.COMPLETE_TODO_ERROR,
         payload: error.message,
-        id, 
+        id,
         originalTodo,
       })
     }
@@ -202,13 +184,11 @@ function TodosPage({ token }) {
 
       invalidateCache()
     } catch (error) {
-     dispatch({
-      type: TODO_ACTIONS.UPDATE_TODO_ERROR,
-      payload: error.message,
-      originalTodo,
-     })
-        
-      
+      dispatch({
+        type: TODO_ACTIONS.UPDATE_TODO_ERROR,
+        payload: error.message,
+        originalTodo,
+      })
     }
   }
 
@@ -218,13 +198,15 @@ function TodosPage({ token }) {
         <div className="error-alert">
           <p>{error}</p>
 
-          <button onClick={() => 
-          dispatch ({
-            type: TODO_ACTIONS.CLEAR_ERROR,
-          })
-        }
-          >Clear Error</button>
-          
+          <button
+            onClick={() =>
+              dispatch({
+                type: TODO_ACTIONS.CLEAR_ERROR,
+              })
+            }
+          >
+            Clear Error
+          </button>
         </div>
       )}
 
@@ -232,20 +214,25 @@ function TodosPage({ token }) {
         <div>
           <p>{filterError}</p>
 
-          <button onClick={() => 
-            dispatch ({
-              type: TODO_ACTIONS.CLEAR_ERROR,
-            })
-          }
-          >Clear Filter Error</button>
+          <button
+            onClick={() =>
+              dispatch({
+                type: TODO_ACTIONS.CLEAR_ERROR,
+              })
+            }
+          >
+            Clear Filter Error
+          </button>
 
           <button
-            onClick={() => 
+            onClick={() =>
               dispatch({
                 type: TODO_ACTIONS.RESET_FILTERS,
               })
             }
-          >Reset Filters</button>
+          >
+            Reset Filters
+          </button>
         </div>
       )}
 
@@ -254,17 +241,16 @@ function TodosPage({ token }) {
       <SortBy
         sortBy={sortBy}
         onSortByChange={(newSortBy) =>
-          dispatch ({
-            type: TODO_ACTIONS.SET_SORT, 
-            payload: {sortBy: newSortBy, sortDirection},
+          dispatch({
+            type: TODO_ACTIONS.SET_SORT,
+            payload: { sortBy: newSortBy, sortDirection },
           })
         }
-
         sortDirection={sortDirection}
-        onSortDirectionChange={(newSortDirection) => 
-          dispatch ({
+        onSortDirectionChange={(newSortDirection) =>
+          dispatch({
             type: TODO_ACTIONS.SET_SORT,
-            payload: {sortDirection: newSortDirection, sortBy},
+            payload: { sortDirection: newSortDirection, sortBy },
           })
         }
       />
@@ -282,7 +268,6 @@ function TodosPage({ token }) {
         onUpdateTodo={updateTodo}
         dataVersion={dataVersion}
       />
-      
     </div>
   )
 }
