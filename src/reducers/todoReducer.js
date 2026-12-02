@@ -38,7 +38,6 @@ export const initialTodoState = {
 }
 
 export function todoReducer(state, action) {
-    // console.log('Dispatched action:', action.type, action.payload); // Remove this before committing
 
   switch (action.type) {
     // We'll add cases here
@@ -88,7 +87,7 @@ export function todoReducer(state, action) {
       return {
         ...state,
         todoList: state.todoList.filter(
-          (todo) => todo.id !== action.payload.id,
+          (todo) => todo.id !== action.id,
         ),
         error: action.payload,
       }
