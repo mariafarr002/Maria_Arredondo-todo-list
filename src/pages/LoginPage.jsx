@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { useNavigate, useLocation } from "react-router"
-import { useAuth } from "./contexts/AuthContext.jsx"
+import { useAuth } from "../contexts/AuthContext.jsx"
 
 function LoginPage() {
   const { login, isAuthenticated } = useAuth()

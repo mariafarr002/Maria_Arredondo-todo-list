@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 import { useNavigate } from "react-router"
-import { useAuth } from "./contexts/AuthProvider.jsx"
+import { useAuth } from "../contexts/AuthContext.jsx"
 
 function HomePage() {
   const { isAuthenticated } = useAuth()
@@ -10,7 +10,7 @@ function HomePage() {
     if (isAuthenticated) {
       navigate("/todos", { replace: true })
     } else {
-      navigate("/logon", { replace: true })
+      navigate("/login", { replace: true })
     }
   }, [isAuthenticated, navigate])
 
