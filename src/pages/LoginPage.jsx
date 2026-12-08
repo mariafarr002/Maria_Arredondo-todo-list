@@ -7,7 +7,7 @@ function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
 
-  const from = location.state?.from?.pathname || "todos"
+  const from = location.state?.from?.pathname || "/todos"
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")

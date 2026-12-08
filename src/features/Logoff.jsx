@@ -1,21 +1,43 @@
-import { useAuth } from '../contexts/AuthContext.jsx'
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import { useAuth } from "../contexts/AuthContext";
 
 function Logoff() {
-    const { logout } = useAuth()
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-    async function handleLogout() {
-        const result = await logout()
+  async function handleLogout() {
+    setIsLoggingOut(true);
+    setError("");
 
-        if (!result.success) {
-            console.error(result.error)
-        }
+    try {
+      const result = await logout();
+
+      if (result.success) {
+        navigate("/login", { replace: true });
+      } else {
+        setError(result.error);
+      }
+    } finally {
+      setIsLoggingOut(false);
     }
+  }
 
-    return (
-        <button onClick={handleLogout}>
-            Log Out
-        </button>
-    )
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={handleLogout}
+        disabled={isLoggingOut}
+      >
+        {isLoggingOut ? "Logging out..." : "Log Off"}
+      </button>
+
+      {error && <p role="alert">{error}</p>}
+    </div>
+  );
 }
 
-export default Logoff
+export default Logoff;

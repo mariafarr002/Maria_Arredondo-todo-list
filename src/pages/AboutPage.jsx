@@ -28,7 +28,7 @@ function AboutPage() {
       <section>
         <h2>Technologies Used</h2>
         <p>
-          The app is built using the following technologies:
+          The app is built using:
           <ul>
             <li>Vite</li>
             <li>React</li>
