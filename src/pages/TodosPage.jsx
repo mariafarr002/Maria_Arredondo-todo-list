@@ -12,9 +12,12 @@ import {
 } from "../reducers/todoReducer.js"
 
 import { useAuth } from "../contexts/AuthContext.jsx"
+import { useSearchParams } from "react-router"
+import StatusFilter from "../shared/StatusFilter.jsx"
 
 function TodosPage() {
   const { token } = useAuth()
+  const [searchParams, setSearchParams] = useSearchParams()
 
   const [state, dispatch] = useReducer(todoReducer, initialTodoState)
 
@@ -44,6 +47,13 @@ function TodosPage() {
     })
   }, [])
 
+  // Get status filter from URL, default to 'all'
+  const statusFilter = searchParams.get("status") || "all" // Add this line
+  const pageParam = parseInt(searchParams.get("page") ?? "0", 10)
+  const limitParam = parseInt(searchParams.get("limit") ?? "99", 10)
+  const page = Number.isFinite(pageParam) && pageParam >= 0 ? pageParam : 0
+  const limit = Number.isFinite(limitParam) && limitParam > 0 ? limitParam : 99
+
   useEffect(() => {
     async function fetchTodos() {
       dispatch({
@@ -59,25 +69,28 @@ function TodosPage() {
         if (debouncedFilterTerm) {
           paramsObject.find = debouncedFilterTerm
         }
-        const params = new URLSearchParams(paramsObject)
+        const params = new URLSearchParams({
+          page: String(page),
+          limit: String(limit),
+        })
 
-        const resp = await fetch(`/api/tasks?${params}`, {
-          headers: {
-            "X-CSRF-TOKEN": token,
-          },
+        const response = await fetch(`/api/tasks?${params.toString()}`, {
+          method: "GET",
+          headers: { "X-CSRF-TOKEN": token },
           credentials: "include",
         })
-        if (resp.status === 401) {
+
+        if (response.status === 401) {
           throw new Error("unauthorized")
         }
-        if (!resp.ok) {
-          throw new Error(`Could not load todos (${resp.status})`)
+        if (!response.ok) {
+          throw new Error(`Could not load todos (${response.status})`)
         }
-        const data = await resp.json()
+        const data = await response.json()
 
         dispatch({
           type: TODO_ACTIONS.FETCH_SUCCESS,
-          payload: data.tasks,
+          payload: data.tasks || [],
         })
       } catch (error) {
         dispatch({
@@ -93,7 +106,15 @@ function TodosPage() {
     if (token) {
       fetchTodos()
     }
-  }, [token, sortBy, sortDirection, debouncedFilterTerm])
+  }, [token, sortBy, sortDirection, debouncedFilterTerm, page, limit])
+
+  const handlePageChange = (nextPage) => {
+    const safePage = Math.max(0, nextPage)
+    const nextParams = new URLSearchParams(searchParams)
+    nextParams.set("page", String(safePage))
+    nextParams.set("limit", String(limit))
+    setSearchParams(nextParams)
+  }
 
   async function addTodo(title) {
     const newTodo = { id: Date.now(), title, isCompleted: false }
@@ -254,12 +275,11 @@ function TodosPage() {
           })
         }
       />
-
+      <StatusFilter />
       <FilterInput
         filterTerm={filterTerm}
         onFilterChange={handleFilterChange}
       />
-
       <TodoForm onAddTodo={addTodo} />
 
       <TodoList
@@ -267,7 +287,21 @@ function TodosPage() {
         onCompleteTodo={completeTodo}
         onUpdateTodo={updateTodo}
         dataVersion={dataVersion}
+        statusFilter={statusFilter} // Pass the status filter to TodoList
       />
+      <div>
+        <button
+          type="button"
+          onClick={() => handlePageChange(page - 1)}
+          disabled={page === 0}
+        >
+          Previous
+        </button>
+        <span>Page {page + 1}</span>
+        <button type="button" onClick={() => handlePageChange(page + 1)}>
+          Next
+        </button>
+      </div>
     </div>
   )
 }
