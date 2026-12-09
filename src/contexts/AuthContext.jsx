@@ -17,7 +17,8 @@ export function AuthProvider({ children }) {
   // State for authentication
   const [email, setEmail] = useState('');
   const [token, setToken] = useState('');
-  
+  const [name, setName] = useState('');
+
   // Functions will go here...
   const login = async (userEmail, password) => {
   try {
@@ -31,10 +32,12 @@ export function AuthProvider({ children }) {
     const res = await fetch('/api/users/logon', options);
     const data = await res.json();
     
-    if (res.status === 200 && data.email && data.csrfToken) {
+    if (res.status === 200 && data.email && data.csrfToken && data.name) {
       // Success: Update state
       setEmail(data.email);
       setToken(data.csrfToken);
+
+      setName(data.name)
       return { success: true };
     } else {
       // Failure: Return error
@@ -90,6 +93,7 @@ const logout = async () => {
     isAuthenticated: !!token,
     login,
     logout,
+    name,
   };
   
   return (

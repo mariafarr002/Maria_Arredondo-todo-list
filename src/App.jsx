@@ -1,26 +1,44 @@
 import "./App.css"
-import TodosPage from "./features/Todos/TodosPage.jsx"
+import { Routes, Route } from "react-router"
+import TodosPage from "./pages/TodosPage.jsx"
 import Header from "./shared/Header.jsx"
-import Logon from "./features/Logon.jsx"
-import { useAuth } from "./contexts/AuthContext.jsx"
 import Logoff from "./features/Logoff.jsx"
 
+import HomePage from "./pages/HomePage.jsx"
+import AboutPage from "./pages/AboutPage.jsx"
+import LoginPage from "./pages/LoginPage.jsx"
+import ProfilePage from "./pages/ProfilePage.jsx"
+import RequireAuth from "./components/RequireAuth.jsx"
+import NotFoundPage from "./pages/NotFoundPage.jsx"
+
 function App() {
-  const { isAuthenticated } = useAuth()
-
   return (
-    <div>
+    <>
       <Header />
-
-      {isAuthenticated ? (
-        <>
-          <TodosPage />
-          <Logoff />
-        </>
-      ) : (
-        <Logon />
-      )}
-    </div>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route
+          path="/todos"
+          element={
+            <RequireAuth>
+              <TodosPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <RequireAuth>
+              <ProfilePage />
+            </RequireAuth>
+          }
+        />
+        <Route path="/logoff" element={<Logoff />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </>
   )
 }
 
