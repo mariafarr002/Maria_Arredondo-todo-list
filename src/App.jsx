@@ -2,6 +2,7 @@ import "./App.css"
 import { Routes, Route } from "react-router"
 import TodosPage from "./pages/TodosPage.jsx"
 import Header from "./shared/Header.jsx"
+import Logoff from "./features/Logoff.jsx"
 
 import HomePage from "./pages/HomePage.jsx"
 import AboutPage from "./pages/AboutPage.jsx"
@@ -15,11 +16,11 @@ function App() {
     <>
       <Header />
       <Routes>
-        <Route path='/' element={<HomePage />} />
-        <Route path='/about' element={<AboutPage />} />
-        <Route path='/login' element={<LoginPage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/login" element={<LoginPage />} />
         <Route
-          path='/todos'
+          path="/todos"
           element={
             <RequireAuth>
               <TodosPage />
@@ -27,18 +28,18 @@ function App() {
           }
         />
         <Route
-          path='/profile'
+          path="/profile"
           element={
             <RequireAuth>
               <ProfilePage />
             </RequireAuth>
           }
         />
-        <Route path='*' element={<NotFoundPage />} />
+        <Route path="/logoff" element={<Logoff />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
-  );
+  )
 }
 
-export default App;
-
+export default App

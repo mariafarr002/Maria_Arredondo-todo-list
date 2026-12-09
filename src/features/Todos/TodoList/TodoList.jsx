@@ -1,7 +1,8 @@
 import TodoListItem from "./TodoListItem.jsx"
 import { useMemo } from 'react'
 
-function TodoList({ todoList, 
+function TodoList({ 
+  todoList, 
   onCompleteTodo, 
   onUpdateTodo, 
   dataVersion,

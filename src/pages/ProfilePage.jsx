@@ -2,25 +2,28 @@ import { useState, useEffect } from "react"
 import { useAuth } from "../contexts/AuthContext.jsx"
 
 function ProfilePage() {
-  const { user, token, isAuthenticated } = useAuth()
+  const { name, token, isAuthenticated } = useAuth()
 
-  const [todoStats, setTodoStats] = useState({
-    total: 0,
-    completed: 0,
-    active: 0,
-    percentage: 0,
-  })
+ const [todoStats, setTodoStats] = useState({
+  total: 0,
+  completed: 0,
+  active: 0,
+  percentage: 0,
+ });
 
-  const [isloading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState("")
+
 
   useEffect(() => {
     async function fetchTodoStats() {
-      setIsLoading(true)
-      setError("")
+      if (!token) return;
 
       try {
-        const response = await fetch("/api/tasks", {
+        setIsLoading(true)
+      setError("")
+
+        const response = await fetch("/api/tasks?limit=100", {
           method: "GET",
           headers: {
             "X-CSRF-TOKEN": token,
@@ -28,37 +31,35 @@ function ProfilePage() {
           credentials: "include",
         })
 
-        if (!response.ok) {
-          throw new Error("Failed to fetch todos")
+
+        if (response.status === 401) {
+          throw new Error("Unauthorized")
         }
 
-        const data = await response.json()
+        if (!response.ok) {
+          throw new Error(`Failed to fetch todos: ${response.status}`)
+        }
 
-        const total = data.tasks.length
-        const completed = data.tasks.filter((todo) => todo.isCompleted).length
+        const todos = await response.json()
+
+        const total = todos.tasks.length
+        const completed = todos.tasks.filter((todo) => todo.isCompleted).length
         const active = total - completed
-        const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+        const percentage =
+          total === 0 ? 0 : Math.round((completed / total) * 100)
 
-        setTodoStats({
-          total,
-          completed,
-          active,
-          percentage,
-        })
+        setTodoStats({ total, completed, active, percentage })
       } catch (error) {
         setError(`Error loading statistics: ${error.message}`)
       } finally {
         setIsLoading(false)
       }
     }
-
-    if (token) {
+    
       fetchTodoStats()
-    }
-
   }, [token])
 
-
+         
   return (
     <div>
       <h1>Profile</h1>
@@ -67,7 +68,7 @@ function ProfilePage() {
         <h2>User Information</h2>
 
         <p>
-          <strong>Name:</strong> {user?.name || "User"}
+          <strong>Name:</strong> {name}
         </p>
 
         <p>
@@ -79,11 +80,11 @@ function ProfilePage() {
       <section>
         <h2>Todo Statistics</h2>
 
-        {isloading && <p>Loading statistics...</p>}
-
-        {error && <p>{error}</p>}
-
-        {!isloading && !error && (
+        {isLoading ? (
+          <p>Loading statistics...</p>
+        ) : error ? (
+          <p role="alert">{error}</p>
+        ) : (
           <>
             <p>Total Todos: {todoStats.total}</p>
             <p>Completed Todos: {todoStats.completed}</p>

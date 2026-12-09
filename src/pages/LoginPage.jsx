@@ -28,7 +28,7 @@ function LoginPage() {
     try {
       const result = await login(email, password)
       if (!result.success) {
-        setAuthError(result.error)
+        setAuthError(result.error || "Login failed. Please try again.")
       }
     } catch (error) {
       setAuthError(`Error: ${error.name} | ${error.message}`)

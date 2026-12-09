@@ -22,7 +22,7 @@ function Logoff() {
       }
     } finally {
       setIsLoggingOut(false);
-    }
+    } 
   }
 
   return (
