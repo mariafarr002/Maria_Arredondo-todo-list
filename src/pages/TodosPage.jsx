@@ -61,18 +61,16 @@ function TodosPage() {
       })
 
       try {
-        const paramsObject = {
-          sortBy,
-          sortDirection,
-          limit: 100,
-        }
-        if (debouncedFilterTerm) {
-          paramsObject.find = debouncedFilterTerm
-        }
         const params = new URLSearchParams({
           page: String(page),
           limit: String(limit),
+          sortBy,
+          sortDirection,
         })
+        
+        if (debouncedFilterTerm) {
+          params.set("find", debouncedFilterTerm)
+        }
 
         const response = await fetch(`/api/tasks?${params.toString()}`, {
           method: "GET",

@@ -1,4 +1,4 @@
-function filterInput({ filterTerm, onFilterChange }) {
+function FilterInput({ filterTerm, onFilterChange }) {
   return (
     <div>
       <label htmlFor="filterInput">Search todos:</label>
@@ -14,4 +14,4 @@ function filterInput({ filterTerm, onFilterChange }) {
   )
 }
 
-export default filterInput
+export default FilterInput
