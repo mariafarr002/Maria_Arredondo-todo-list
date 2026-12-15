@@ -103,7 +103,13 @@ User Experience
 
 Screenshots of my application 
 
-<!-- Replace screenshot placeholder here -->
+![Login Page](images/your-login-page.jpeg)
+
+![Task Dashboard](images/task-dashboard.jpeg)
+
+![Profile Page](images/profile-page.jpeg)
+
+![Mobile View](images/ex-of-mobile-view.jpeg)
 
 
 <br>
