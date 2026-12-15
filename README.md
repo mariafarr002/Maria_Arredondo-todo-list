@@ -1,6 +1,8 @@
 # My Daily Do's
 
-My Daily Do's is a simple React application built with Vite. This app demonstrates basic React setup and structure by rendering a list of everyday todo items. The to-do list displays three daily tasks that someone might need to complete as part of their everyday routine.
+My Daily Do's is a full-stack task management application built with React and Vite. The app helps users organize daily tasks, track progress, and manage productivity through a clean planner-inspired interface.
+Users can create, edit, complete, and organize tasks while securely accessing their own data through authentication. The application includes filtering, sorting, pagination, profile statistics, and a responsive design optimized for desktop and mobile devices.
+
 
 <br>
 
@@ -50,12 +52,40 @@ Open the local URL shown in your terminal (usually http://localhost:5173/) to vi
 <br>
 
 ## Features
-- Displays a list of three everyday todo items.
-- Uses a custom todoList array to store task information.
-- Renders todo items dynamically using React.
-- Uses an unordered HTML list to display tasks.
-- Demonstrates basic JSX syntax and React component structure.
-- Built with Vite for a fast development experience.
+
+Authentication
+- Secure login and logout functionality
+- Protected routes for authenticated users
+- User profile page displaying account information
+
+Task Management
+- Create new tasks
+- Edit existing tasks
+- Mark tasks as completed
+- View active and completed tasks
+- Persist tasks through API integration
+
+Filtering & Sorting
+- Filter tasks by keyword
+- Filter tasks by status (All, Active, Completed)
+- Sort tasks by different criteria
+- Debounced search filtering for improved performance
+
+Pagination
+- Navigate through multiple pages of todos
+- URL-based page state using React Router search parameters
+
+Statistics
+- View total task count
+- Track completed tasks
+- Track active tasks
+- Monitor completion percentage
+
+User Experience
+- Responsive planner-inspired design
+- Mobile-friendly navigation
+- Error handling and feedback messages
+- Accessible forms and controls
 
 <br>
 
@@ -92,11 +122,19 @@ The following scripts are available in the project:
 <br>
 
 ## Design Decisions
-**Simple layout:** I chose a straightforward design to keep the application easy to understand and use.
-**Unordered list:** An unordered list was used to display the daily tasks in a clean, organized format.
-**Array for todo items:** A custom todoList array keeps the task information organized and makes it easy to render multiple items.
-**React components:** The application uses React's component structure to demonstrate how user interfaces can be organized and rendered.
-**Vite:** Vite was selected as the development tool because it provides a quick and simple React setup.
+
+**Planner-Inspired Interface**
+The application uses warm neutral colors, soft accent tones, and a notebook-inspired aesthetic to create a calm and welcoming user experience.
+
+**CSS Modules**
+CSS Modules were used to keep styles organized, reusable, and scoped to individual components.
+
+**URL-Based Filters**
+Pagination and filtering are synchronized with URL search parameters, making views shareable and preserving user state across refreshes.
+
+**Responsive Design**
+The layout adapts to both desktop and mobile devices, including a mobile navigation experience.
+
 
 <br>
 
@@ -110,7 +148,16 @@ It demonstrates basic React concepts, including:
 - Creating a custom todoList array.
 - Rendering todo items inside an unordered list.
 - Understanding basic JSX syntax.
-- Working with React components and application structure.
+- State management with hooks
+- Context API authentication
+- Protected routes
+- CRUD operations
+- API integration
+- Search and filtering
+- Pagination
+- CSS Modules
+- Client-side routing using React Router
+
 
 <br>
 
@@ -118,20 +165,23 @@ It demonstrates basic React concepts, including:
 
 Some features I would like to add to My Daily Do's in the future include:
 
-- Allowing users to add new todo items.
-- Allowing users to delete completed or unwanted tasks.
-- Adding checkboxes to mark tasks as complete.
-- Allowing users to edit existing tasks.
-- Improving the styling and adding a more personalized design.
-- Saving todo items so they remain available after refreshing the page.
+- Task categories and tags
+- Due dates and reminders
+- Drag-and-drop task organization
+- Dark mode support
+- User avatars and profile customization
+- Task priorities
+- Calendar view
+- Dashboard analytics
+- Task sharing and collaboration
+
 
 <br>
 
 ## License
 
-This project was created for educational purposes as part of the Code the Dream React course.
 
-No license has currently been specified for this project.
+This project was developed for educational purposes as part of the Code the Dream React curriculum.
 
 <br>
 
@@ -140,5 +190,6 @@ No license has currently been specified for this project.
 **Author:** Maria Arredondo
 
 **GitHub:** mariafarr002
+**LinkedIn** linkedin.com/in/maria-arredondo-645a49405
 
 For questions, suggestions, or feedback about this project, please feel free to connect through GitHub.
