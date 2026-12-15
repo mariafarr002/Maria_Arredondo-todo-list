@@ -2,26 +2,25 @@ import { useState, useEffect } from "react"
 import { useAuth } from "../contexts/AuthContext.jsx"
 
 function ProfilePage() {
-  const { name, token, isAuthenticated } = useAuth()
+  const { email, name, token, isAuthenticated } = useAuth()
 
- const [todoStats, setTodoStats] = useState({
-  total: 0,
-  completed: 0,
-  active: 0,
-  percentage: 0,
- });
+  const [todoStats, setTodoStats] = useState({
+    total: 0,
+    completed: 0,
+    active: 0,
+    percentage: 0,
+  })
 
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState("")
 
-
   useEffect(() => {
     async function fetchTodoStats() {
-      if (!token) return;
+      if (!token) return
 
       try {
         setIsLoading(true)
-      setError("")
+        setError("")
 
         const response = await fetch("/api/tasks?limit=100", {
           method: "GET",
@@ -30,7 +29,6 @@ function ProfilePage() {
           },
           credentials: "include",
         })
-
 
         if (response.status === 401) {
           throw new Error("Unauthorized")
@@ -50,16 +48,16 @@ function ProfilePage() {
 
         setTodoStats({ total, completed, active, percentage })
       } catch (error) {
-        setError(`Error loading statistics: ${error.message}`)
+        console.error("Failed to load todo statistics:", error)
+        setError("Unable to load your todo statistics. Please try again later.")
       } finally {
         setIsLoading(false)
       }
     }
-    
-      fetchTodoStats()
+
+    fetchTodoStats()
   }, [token])
 
-         
   return (
     <div>
       <h1>Profile</h1>
@@ -69,6 +67,9 @@ function ProfilePage() {
 
         <p>
           <strong>Name:</strong> {name}
+        </p>
+        <p>
+          <strong>Email:</strong> {email}
         </p>
 
         <p>
