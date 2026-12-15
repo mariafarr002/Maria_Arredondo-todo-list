@@ -29,14 +29,19 @@ function LoginPage() {
     try {
       const result = await login(email, password)
       if (!result.success) {
-        setAuthError(result.error || "Login failed. Please try again.")
-      }
-    } catch (error) {
-      setAuthError(`Error: ${error.name} | ${error.message}`)
-    } finally {
-      setIsLoggingOn(false)
+              setAuthError(result.error || "Login failed. Please try again.")
     }
+  } catch (error) {
+    console.error("Login error:", error)
+ 
+    setAuthError(
+      "Something went wrong while logging in. Please try again."
+    )
+  } finally {
+    setIsLoggingOn(false)
   }
+}
+
 return (
   <div className={styles.page}>
     <div className={styles.card}>
