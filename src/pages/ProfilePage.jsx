@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import { useAuth } from "../contexts/AuthContext.jsx"
+import styles from "./AboutProfilePage.module.css"
 
 function ProfilePage() {
   const { email, name, token, isAuthenticated } = useAuth()
@@ -59,43 +60,49 @@ function ProfilePage() {
   }, [token])
 
   return (
-    <div>
-      <h1>Profile</h1>
+  <div className={styles.page}>
+    <section className={styles.section}>
+      <h1 className={styles.title}>Profile</h1>
 
-      <section>
-        <h2>User Information</h2>
+      <p className={styles.intro}>
+        View your account information and track your progress.
+      </p>
 
-        <p>
-          <strong>Name:</strong> {name}
-        </p>
-        <p>
-          <strong>Email:</strong> {email}
-        </p>
+      <h2>User Information</h2>
 
-        <p>
-          <strong>Status:</strong>{" "}
-          {isAuthenticated ? "Logged In" : "Logged Out"}
-        </p>
-      </section>
+      <p>
+        <strong>Name:</strong> {name}
+      </p>
 
-      <section>
-        <h2>Todo Statistics</h2>
+      <p>
+        <strong>Email:</strong> {email}
+      </p>
 
-        {isLoading ? (
-          <p>Loading statistics...</p>
-        ) : error ? (
-          <p role="alert">{error}</p>
-        ) : (
-          <>
-            <p>Total Todos: {todoStats.total}</p>
-            <p>Completed Todos: {todoStats.completed}</p>
-            <p>Active Todos: {todoStats.active}</p>
-            <p>Completion Rate: {todoStats.percentage}%</p>
-          </>
-        )}
-      </section>
-    </div>
-  )
+      <p>
+        <strong>Status:</strong>{" "}
+        {isAuthenticated ? "Logged In" : "Logged Out"}
+      </p>
+
+      <h2>Todo Statistics</h2>
+
+      {isLoading ? (
+        <p>Loading statistics...</p>
+      ) : error ? (
+        <p role="alert">{error}</p>
+      ) : (
+        <>
+          <p>Total Todos: {todoStats.total}</p>
+
+          <p>Completed Todos: {todoStats.completed}</p>
+
+          <p>Active Todos: {todoStats.active}</p>
+
+          <p>Completion Rate: {todoStats.percentage}%</p>
+        </>
+      )}
+    </section>
+  </div>
+)
 }
 
 export default ProfilePage

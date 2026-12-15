@@ -1,0 +1,85 @@
+.page {
+  max-width: 450px;
+  margin: 40px auto;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--accent-soft);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--text);
+  margin: 0;
+}
+
+.subtitle {
+  display: inline-block;
+  margin: 12px 0 24px;
+  padding: 4px 10px;
+  background: var(--note);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.form input {
+  padding: 12px 14px;
+  border: 1px solid var(--accent-soft);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.form button {
+  margin-top: 8px;
+  padding: 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.form button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 650px) {
+  .page {
+    margin: 20px auto;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}

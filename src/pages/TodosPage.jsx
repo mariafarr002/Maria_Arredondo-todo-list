@@ -215,7 +215,7 @@ function TodosPage() {
   return (
   <div className={styles.page}>
     <div className={styles.pageHeader}>
-      <h1 className={styles.pageTitle}>My Tasks ✿</h1>
+      <h1 className={styles.pageTitle}>My Tasks <span>♡</span></h1>
       <p className={styles.pageSubtitle}>
         A little progress every day makes a big difference.
       </p>
@@ -300,7 +300,7 @@ function TodosPage() {
     </div>
 
     <div className={styles.taskSection}>
-      <h2>Your to-do list</h2>
+      <h2>Your to-do list <span>♡</span></h2>
 
       <TodoList
         todoList={todoList}

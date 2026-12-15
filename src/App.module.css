@@ -27,6 +27,7 @@
 .container input,
 .container select {
   font-family: "DM Sans", sans-serif;
+  margin: 10px 5px 0px;
 }
 
 /* LINKS */

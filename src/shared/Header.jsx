@@ -9,7 +9,7 @@ function Header() {
   return (
     <header className={styles.header}>
       <h1 className={styles.logo}>
-        My Daily Do's<span>♡</span>
+        My Daily Do's
       </h1>
       <Navigation />
 

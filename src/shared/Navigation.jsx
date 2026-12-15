@@ -23,7 +23,7 @@ function Navigation() {
           <>
             <li>
               <NavLink to="/todos" className={linkClass}>
-                ✿ My Tasks
+                My Tasks
               </NavLink>
             </li>
 
