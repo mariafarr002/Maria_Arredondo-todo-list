@@ -1,3 +1,4 @@
+import styles from "./TodosPage.module.css"
 import TodoList from "../features/Todos/TodoList/TodoList.jsx"
 import TodoForm from "../features/Todos/TodoForm.jsx"
 import { useEffect, useCallback, useReducer } from "react"
@@ -212,51 +213,59 @@ function TodosPage() {
   }
 
   return (
-    <div>
-      {error && (
-        <div className="error-alert">
-          <p>{error}</p>
+  <div className={styles.page}>
+    <div className={styles.pageHeader}>
+      <h1 className={styles.pageTitle}>My Tasks ✿</h1>
+      <p className={styles.pageSubtitle}>
+        A little progress every day makes a big difference.
+      </p>
+    </div>
 
-          <button
-            onClick={() =>
-              dispatch({
-                type: TODO_ACTIONS.CLEAR_ERROR,
-              })
-            }
-          >
-            Clear Error
-          </button>
-        </div>
-      )}
+    {error && (
+      <div className={styles.errorMessage}>
+        <p>{error}</p>
 
-      {filterError && (
-        <div>
-          <p>{filterError}</p>
+        <button
+          onClick={() =>
+            dispatch({
+              type: TODO_ACTIONS.CLEAR_ERROR,
+            })
+          }
+        >
+          Clear Error
+        </button>
+      </div>
+    )}
 
-          <button
-            onClick={() =>
-              dispatch({
-                type: TODO_ACTIONS.CLEAR_ERROR,
-              })
-            }
-          >
-            Clear Filter Error
-          </button>
+    {filterError && (
+      <div className={styles.errorMessage}>
+        <p>{filterError}</p>
 
-          <button
-            onClick={() =>
-              dispatch({
-                type: TODO_ACTIONS.RESET_FILTERS,
-              })
-            }
-          >
-            Reset Filters
-          </button>
-        </div>
-      )}
+        <button
+          onClick={() =>
+            dispatch({
+              type: TODO_ACTIONS.CLEAR_ERROR,
+            })
+          }
+        >
+          Clear Filter Error
+        </button>
 
-      {isTodoListLoading && <p>Loading todos…</p>}
+        <button
+          onClick={() =>
+            dispatch({
+              type: TODO_ACTIONS.RESET_FILTERS,
+            })
+          }
+        >
+          Reset Filters
+        </button>
+      </div>
+    )}
 
+    {isTodoListLoading && <p>Loading todos…</p>}
+
+    <div className={styles.toolbar}>
       <SortBy
         sortBy={sortBy}
         onSortByChange={(newSortBy) =>
@@ -269,25 +278,39 @@ function TodosPage() {
         onSortDirectionChange={(newSortDirection) =>
           dispatch({
             type: TODO_ACTIONS.SET_SORT,
-            payload: { sortDirection: newSortDirection, sortBy },
+            payload: {
+              sortDirection: newSortDirection,
+              sortBy,
+            },
           })
         }
       />
+
       <StatusFilter />
+
       <FilterInput
         filterTerm={filterTerm}
         onFilterChange={handleFilterChange}
       />
+    </div>
+
+    <div className={styles.addArea}>
+      <h2>Add a little task ♡</h2>
       <TodoForm onAddTodo={addTodo} />
+    </div>
+
+    <div className={styles.taskSection}>
+      <h2>Your to-do list</h2>
 
       <TodoList
         todoList={todoList}
         onCompleteTodo={completeTodo}
         onUpdateTodo={updateTodo}
         dataVersion={dataVersion}
-        statusFilter={statusFilter} // Pass the status filter to TodoList
+        statusFilter={statusFilter}
       />
-      <div>
+
+      <div className={styles.pagination}>
         <button
           type="button"
           onClick={() => handlePageChange(page - 1)}
@@ -295,13 +318,20 @@ function TodosPage() {
         >
           Previous
         </button>
+
         <span>Page {page + 1}</span>
-        <button type="button" onClick={() => handlePageChange(page + 1)}>
+
+        <button
+          type="button"
+          onClick={() => handlePageChange(page + 1)}
+          disabled={todoList.length < limit}
+        >
           Next
         </button>
       </div>
     </div>
-  )
+  </div>
+)
 }
 
 export default TodosPage

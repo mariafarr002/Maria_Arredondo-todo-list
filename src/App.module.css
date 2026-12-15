@@ -2,10 +2,11 @@
 .container {
   min-height: 100vh;
   display: flex;
-  background: #f5f1e9;
-  color: #514a40;
+  background: var(--background);
+  color: var(--text);
   font-family: "DM Sans", sans-serif;
 }
+
 .content {
   flex: 1;
   min-width: 0;
@@ -19,8 +20,9 @@
 .container h3 {
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 500;
-  color: #51483e;
+  color: var(--text);
 }
+
 .container button,
 .container input,
 .container select {
@@ -36,8 +38,8 @@
 /* ERRORS */
 .container [role="alert"],
 .container .error-alert {
-  color: #a45f55;
-  background: #f5e4df;
+  color: var(--danger);
+  background: var(--error-bg);
   padding: 12px 15px;
   border-radius: 9px;
 }

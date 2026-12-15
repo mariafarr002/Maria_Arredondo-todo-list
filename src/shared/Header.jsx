@@ -8,12 +8,14 @@ function Header() {
 
   return (
     <header className={styles.header}>
-      <h1 className={styles.logo}>My Daily Do's</h1>
+      <h1 className={styles.logo}>
+        My Daily Do's<span>♡</span>
+      </h1>
       <Navigation />
 
       {isAuthenticated && (
         <div className={styles.userSection}>
-          <span className={styles.email}>{email}</span>
+          <div className={styles.email}>{email}</div>
           <Logoff />
         </div>
       )}

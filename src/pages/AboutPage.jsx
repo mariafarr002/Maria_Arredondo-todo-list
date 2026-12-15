@@ -2,7 +2,7 @@ function AboutPage() {
   return (
     <div>
       <section>
-        <h1>About Page</h1>
+        <h1>About</h1>
 
         <p>
           This is a simple React application that helps users organize and
