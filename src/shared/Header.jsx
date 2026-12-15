@@ -1,23 +1,24 @@
-import {useAuth} from '../contexts/AuthContext.jsx'
-import Navigation from './Navigation.jsx'
-import Logoff from '../features/Logoff.jsx'
+import { useAuth } from "../contexts/AuthContext.jsx"
+import Navigation from "./Navigation.jsx"
+import Logoff from "../features/Logoff.jsx"
+import styles from "./Header.module.css"
 
 function Header() {
   const { isAuthenticated, email } = useAuth()
 
   return (
-    <header>
-      <h1>My Daily Do's</h1>
+    <header className={styles.header}>
+      <h1 className={styles.logo}>My Daily Do's</h1>
       <Navigation />
 
-            {isAuthenticated && (
-        <div>
-          <span>{email}</span>
+      {isAuthenticated && (
+        <div className={styles.userSection}>
+          <span className={styles.email}>{email}</span>
           <Logoff />
         </div>
       )}
     </header>
-  );
+  )
 }
 
-export default Header;
+export default Header

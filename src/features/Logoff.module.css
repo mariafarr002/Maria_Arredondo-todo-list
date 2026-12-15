@@ -1,0 +1,17 @@
+.logoutButton {
+  width: 100%;
+  border: 1px solid #d9c9b4;
+  background: transparent;
+  color: #77644e;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.logoutButton:hover {
+  background: #e9ddcc;
+}
+.logoutButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
