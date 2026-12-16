@@ -1,0 +1,57 @@
+/* APP GLOBAL LAYOUT */
+.container {
+  min-height: 100vh;
+  display: flex;
+  background: var(--background);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 38px 45px;
+  overflow-x: hidden;
+}
+
+/* GLOBAL TYPOGRAPHY */
+.container h1,
+.container h2,
+.container h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.container button,
+.container input,
+.container select {
+  font-family: "DM Sans", sans-serif;
+  margin: 10px 5px 0px;
+}
+
+/* LINKS */
+.container a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ERRORS */
+.container [role="alert"],
+.container .error-alert {
+  color: var(--danger);
+  background: var(--error-bg);
+  padding: 12px 15px;
+  border-radius: 9px;
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+  .container {
+    display: block;
+    padding-bottom: 75px;
+  }
+  .content {
+    padding: 24px 16px;
+  }
+}

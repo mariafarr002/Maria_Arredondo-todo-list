@@ -1,0 +1,207 @@
+/* PAGES */
+.page {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.pageHeader {
+  margin-bottom: 32px;
+}
+
+.pageTitle {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--text);
+  margin: 0;
+}
+
+.pageSubtitle {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 4px 10px;
+  background: var(--note);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+/*TOOLBAR*/
+.toolbar {
+  background: var(--surface);
+  border: 1px solid var(--accent-soft);
+  border-radius: 15px;
+  padding: 19px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.toolbar label {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 10px;
+}
+
+.toolbar input,
+.toolbar select {
+  padding: 10px 13px;
+  background: var(--surface);
+  border: 1px solid var(--accent-soft);
+  border-radius: 8px;
+  color: var(--text);
+}
+
+/* ADD AREA */
+.addArea {
+  background: var(--note);
+  border: 1px solid var(--accent-soft);
+  border-radius: 16px;
+  padding: 23px;
+  margin-bottom: 22px;
+}
+
+.addArea h2 {
+  color: var(--text);
+}
+
+.addArea label {
+  color: var(--muted);
+  padding: 10px;
+}
+
+.addArea input {
+  background: var(--surface);
+  border: 1px solid var(--accent-soft);
+  color: var(--text);
+  
+}
+
+.addArea button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 20px;
+  cursor: pointer;
+}
+
+.addArea button:hover {
+  opacity: 0.9;
+}
+
+
+/* TASKS SECTION */
+.taskSection {
+  background: var(--surface);
+  border: 1px solid var(--accent-soft);
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.taskSection h2 {
+  color: var(--text);
+}
+
+.taskSection ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.taskSection li {
+  padding: 14px 16px;
+  background: var(--background);
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.taskSection li:hover {
+  background: var(--accent-soft);
+}
+
+.taskSection li input[type="checkbox"] {
+  accent-color: var(--sage);
+}
+
+.taskSection li:has(input[type="checkbox"]:checked) {
+  background: color-mix(in srgb, var(--sage) 15%, white);
+}
+
+.taskSection li:has(input[type="checkbox"]:checked) span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.taskSection li span {
+  color: var(--text);
+}
+
+.taskSection li button {
+  border: 1px solid var(--accent-soft);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.taskSection li button:hover {
+  background: var(--accent-soft);
+}
+
+.taskSection li input[type="text"] {
+  border: 1px solid var(--accent-soft);
+  background: var(--surface);
+}
+
+
+/* COMPLETED TASK */
+.taskSection li:has(input[type="checkbox"]:checked) {
+  background: color-mix(in srgb, var(--sage) 15%, white);
+}
+
+.taskSection li:has(input[type="checkbox"]:checked) span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+
+/* PAGINATION */
+.pagination {
+  color: var(--muted);
+}
+
+.pagination button {
+  border: 1px solid var(--accent-soft);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.pagination button:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+
+/* ERRORS */
+.errorMessage {
+  background: var(--error-bg);
+  color: var(--danger);
+}
+
+.errorMessage button {
+  color: var(--danger);
+  background: transparent;
+  border: 0;
+}
+
+
+/* EMPTY STATE */
+.taskSection > p {
+  color: var(--muted);
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  text-align: center;
+}

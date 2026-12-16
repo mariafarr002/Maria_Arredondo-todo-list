@@ -1,9 +1,7 @@
 import { createContext, useContext, useState } from 'react';
 
-// Create the context
 const AuthContext = createContext();
 
-// Custom hook with error checking
 export function useAuth() {
   const context = useContext(AuthContext);
 
@@ -19,7 +17,6 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState('');
   const [name, setName] = useState('');
 
-  // Functions will go here...
   const login = async (userEmail, password) => {
   try {
     const options = {
@@ -86,7 +83,6 @@ const logout = async () => {
   }
 };
 
-  // Context value object
   const value = {
     email,
     token,

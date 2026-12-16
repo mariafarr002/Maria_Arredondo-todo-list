@@ -1,0 +1,53 @@
+:root {
+  /* MAIN COLORS */
+  --background: #F5F1E9;
+  --surface: #FFFDF8;
+  --text: #51483E;
+  --muted: #7c7263;
+
+  /* ACCENTS */
+  --accent: #8c704d;
+  --accent-soft: #E9DFD0;
+
+  /* NOTE COLORS */
+  --sage: #65986d;
+  --note: #f3e7a3;
+
+  /* ERROR */
+  --danger: #A45F55;
+  --error-bg: #F5E4DF;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+ 
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+ 
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+}
+ 
+button {
+  font: inherit;
+}
+ 
+input,
+select {
+  max-width: 100%;
+}
+ 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

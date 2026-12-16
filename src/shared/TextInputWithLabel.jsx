@@ -5,6 +5,8 @@ function TextInputWithLabel ({
     onChange,
     ref,
     value,
+    maxLength = 200,
+    required = false,
 }) {
   return (
     <>
@@ -15,6 +17,8 @@ function TextInputWithLabel ({
         ref={ref}
         value={value}
         onChange={onChange}
+        maxLength={maxLength}
+        required={required}
       />
     </>
   )

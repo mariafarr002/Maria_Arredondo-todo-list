@@ -1,0 +1,55 @@
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.section {
+  background: var(--surface);
+  border: 1px solid var(--accent-soft);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.intro {
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.section h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--text);
+  font-weight: 500;
+  margin-top: 24px;
+}
+
+.section p,
+.section li {
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.section ul {
+  padding-left: 20px;
+}
+
+.section li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 650px) {
+  .section {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}

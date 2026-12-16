@@ -1,50 +1,49 @@
-
-import { NavLink } from 'react-router';
-import { useAuth } from '../contexts/AuthContext.jsx';
-
-const navLinkStyle = ({ isActive }) => {
-  return isActive
-    ? {
-    fontWeight: 'bold',
-    textDecoration: 'underline'} : undefined;
-  
-};
+import { NavLink } from "react-router";
+import { useAuth } from "../contexts/AuthContext.jsx";
+import styles from "./Navigation.module.css";
 
 function Navigation() {
   const { isAuthenticated } = useAuth();
 
+  const linkClass = ({ isActive }) =>
+    `${styles.navItem} ${isActive ? styles.active : ""}`;
+
   return (
-    <nav
-        style={{
-          listStyle: 'none',
-          display: 'flex',
-          gap: '1rem',
-          padding: 0,
-        }}
-      >
-          <NavLink to="/about" style={navLinkStyle}>
+    <nav className={styles.nav}>
+      <p className={styles.navTitle}>MENU</p>
+
+      <ul className={styles.navList}>
+        <li>
+          <NavLink to="/about" className={linkClass}>
             About
           </NavLink>
-      
+        </li>
+
         {isAuthenticated && (
           <>
-              <NavLink to="/todos" style={navLinkStyle}>
-                Todos
+            <li>
+              <NavLink to="/todos" className={linkClass}>
+                My Tasks
               </NavLink>
-           
-              <NavLink to="/profile" style={navLinkStyle}>
+            </li>
+
+            <li>
+              <NavLink to="/profile" className={linkClass}>
                 Profile
               </NavLink>
+            </li>
           </>
         )}
 
         {!isAuthenticated && (
-            <NavLink to="/login" style={navLinkStyle}>
+          <li>
+            <NavLink to="/login" className={linkClass}>
               Login
             </NavLink>
+          </li>
         )}
-      </nav>
-   
+      </ul>
+    </nav>
   );
 }
 

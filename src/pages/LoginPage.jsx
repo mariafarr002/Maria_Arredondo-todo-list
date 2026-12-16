@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { useNavigate, useLocation } from "react-router"
 import { useAuth } from "../contexts/AuthContext.jsx"
+import styles from "./LoginPage.module.css"
 
 function LoginPage() {
   const { login, isAuthenticated } = useAuth()
@@ -28,45 +29,63 @@ function LoginPage() {
     try {
       const result = await login(email, password)
       if (!result.success) {
-        setAuthError(result.error || "Login failed. Please try again.")
-      }
-    } catch (error) {
-      setAuthError(`Error: ${error.name} | ${error.message}`)
-    } finally {
-      setIsLoggingOn(false)
+              setAuthError(result.error || "Login failed. Please try again.")
     }
+  } catch (error) {
+    console.error("Login error:", error)
+ 
+    setAuthError(
+      "Something went wrong while logging in. Please try again."
+    )
+  } finally {
+    setIsLoggingOn(false)
   }
+}
 
-  return (
-    <div>
-      <h1>Login</h1>
+return (
+  <div className={styles.page}>
+    <div className={styles.card}>
+      <h1 className={styles.title}>Welcome Back ♡</h1>
 
-      {authError && <p className="error-alert">{authError}</p>}
+      <p className={styles.subtitle}>
+        Log in to keep planning your day.
+      </p>
 
-      <form onSubmit={handleSubmit} className="login-form">
-        <label htmlFor="email">email
-        <input
-          id="email"
-          value={email}
-          required
-          onChange={(event) => setEmail(event.target.value)}
-        />
-</label>
-        <label htmlFor="password">password
-        <input
-          id="password"
-          value={password}
-          type="password"
-          required
-          onChange={(event) => setPassword(event.target.value)}
-        />
-</label>
+      {authError && (
+        <p className={`error-alert ${styles.error}`}>
+          {authError}
+        </p>
+      )}
+
+      <form onSubmit={handleSubmit}  className={`login-form ${styles.form}`}>
+        <label htmlFor="email">
+          Email
+          <input
+            id="email"
+            value={email}
+            required
+            onChange={(event) => setEmail(event.target.value)}
+          />
+        </label>
+
+        <label htmlFor="password">
+          Password
+          <input
+            id="password"
+            value={password}
+            type="password"
+            required
+            onChange={(event) => setPassword(event.target.value)}
+          />
+        </label>
+
         <button disabled={isLoggingOn}>
-          {isLoggingOn ? "Logging in..." : "Log On"}
+          {isLoggingOn ? "Logging in..." : "Log In"}
         </button>
       </form>
     </div>
-  )
+  </div>
+)
 }
 
 export default LoginPage

@@ -1,27 +1,27 @@
 import { useState, useEffect } from "react"
 import { useAuth } from "../contexts/AuthContext.jsx"
+import styles from "./AboutProfilePage.module.css"
 
 function ProfilePage() {
-  const { name, token, isAuthenticated } = useAuth()
+  const { email, name, token, isAuthenticated } = useAuth()
 
- const [todoStats, setTodoStats] = useState({
-  total: 0,
-  completed: 0,
-  active: 0,
-  percentage: 0,
- });
+  const [todoStats, setTodoStats] = useState({
+    total: 0,
+    completed: 0,
+    active: 0,
+    percentage: 0,
+  })
 
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState("")
 
-
   useEffect(() => {
     async function fetchTodoStats() {
-      if (!token) return;
+      if (!token) return
 
       try {
         setIsLoading(true)
-      setError("")
+        setError("")
 
         const response = await fetch("/api/tasks?limit=100", {
           method: "GET",
@@ -30,7 +30,6 @@ function ProfilePage() {
           },
           credentials: "include",
         })
-
 
         if (response.status === 401) {
           throw new Error("Unauthorized")
@@ -50,51 +49,60 @@ function ProfilePage() {
 
         setTodoStats({ total, completed, active, percentage })
       } catch (error) {
-        setError(`Error loading statistics: ${error.message}`)
+        console.error("Failed to load todo statistics:", error)
+        setError("Unable to load your todo statistics. Please try again later.")
       } finally {
         setIsLoading(false)
       }
     }
-    
-      fetchTodoStats()
+
+    fetchTodoStats()
   }, [token])
 
-         
   return (
-    <div>
-      <h1>Profile</h1>
+  <div className={styles.page}>
+    <section className={styles.section}>
+      <h1 className={styles.title}>Profile</h1>
 
-      <section>
-        <h2>User Information</h2>
+      <p className={styles.intro}>
+        View your account information and track your progress.
+      </p>
 
-        <p>
-          <strong>Name:</strong> {name}
-        </p>
+      <h2>User Information</h2>
 
-        <p>
-          <strong>Status:</strong>{" "}
-          {isAuthenticated ? "Logged In" : "Logged Out"}
-        </p>
-      </section>
+      <p>
+        <strong>Name:</strong> {name}
+      </p>
 
-      <section>
-        <h2>Todo Statistics</h2>
+      <p>
+        <strong>Email:</strong> {email}
+      </p>
 
-        {isLoading ? (
-          <p>Loading statistics...</p>
-        ) : error ? (
-          <p role="alert">{error}</p>
-        ) : (
-          <>
-            <p>Total Todos: {todoStats.total}</p>
-            <p>Completed Todos: {todoStats.completed}</p>
-            <p>Active Todos: {todoStats.active}</p>
-            <p>Completion Rate: {todoStats.percentage}%</p>
-          </>
-        )}
-      </section>
-    </div>
-  )
+      <p>
+        <strong>Status:</strong>{" "}
+        {isAuthenticated ? "Logged In" : "Logged Out"}
+      </p>
+
+      <h2>Todo Statistics</h2>
+
+      {isLoading ? (
+        <p>Loading statistics...</p>
+      ) : error ? (
+        <p role="alert">{error}</p>
+      ) : (
+        <>
+          <p>Total Todos: {todoStats.total}</p>
+
+          <p>Completed Todos: {todoStats.completed}</p>
+
+          <p>Active Todos: {todoStats.active}</p>
+
+          <p>Completion Rate: {todoStats.percentage}%</p>
+        </>
+      )}
+    </section>
+  </div>
+)
 }
 
 export default ProfilePage

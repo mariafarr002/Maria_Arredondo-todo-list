@@ -57,6 +57,7 @@ export function todoReducer(state, action) {
         todoList: action.payload,
         isTodoListLoading: false,
         filterError: "",
+        error: "",
       }
 
     case TODO_ACTIONS.FETCH_ERROR:
